@@ -86,8 +86,10 @@ async def upload_youtube_video(request: YouTubeVideoUploadRequest) -> Path:
         visibility=request.visibility,
         debug=request.debug,
         headless=request.headless,
+        schedule=request.schedule or None,
     )
-    app.set_publish_date(request.schedule)
+    if hasattr(app, "set_publish_date"):
+        app.set_publish_date(request.schedule)
     await app.main()
     return account_file
 
